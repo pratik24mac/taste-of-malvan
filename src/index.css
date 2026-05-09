@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: #0c9d4e;
+    --primary-dark: #087a3c;
+    --accent: #e18a16;
+    --dark: #0a1a0e;
+    --dark-2: #152b1a;
+    --cream: #faf8f4;
+    --bg: #ececec;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body bg-[#ececec] text-gray-900 overflow-x-hidden;
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-display;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+}
+
+@layer components {
+  .section-tag {
+    @apply inline-flex items-center gap-2 text-xs tracking-[0.22em] uppercase font-semibold text-primary mb-3;
+  }
+  .section-tag::before {
+    content: '';
+    @apply w-5 h-[1.5px] bg-primary block;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-primary text-white px-7 py-3 rounded-full text-sm font-medium tracking-wide transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:bg-primary-dark;
+    box-shadow: 0 4px 20px rgba(12,157,78,0.3);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 32px rgba(12,157,78,0.45);
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 bg-transparent text-white px-7 py-3 rounded-full text-sm font-medium tracking-wide border border-white/40 transition-all duration-200 hover:-translate-y-0.5 hover:border-white hover:bg-white/10;
+  }
+
+  .btn-whatsapp {
+    @apply inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-semibold tracking-wide text-white transition-all duration-200 hover:-translate-y-1;
+    background: #25D366;
+    box-shadow: 0 6px 24px rgba(37,211,102,0.35);
+  }
+  .btn-whatsapp:hover {
+    background: #1ebe5d;
+    box-shadow: 0 12px 36px rgba(37,211,102,0.45);
+  }
+
+  /* Skeleton shimmer */
+  .skeleton {
+    @apply bg-gray-200 rounded;
+    background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+}
+
+/* Video background */
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.hero-video.loaded {
+  opacity: 1;
+}
+
+/* Floating button pulse ring */
+.float-pulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(37,211,102,0.4);
+  animation: pulse2 2s ease-out infinite;
+}
+
+/* Nav link underline */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0; right: 0;
+  height: 1.5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+  transform-origin: left;
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+}
+
+/* Menu modal scrollbar */
+.menu-scroll::-webkit-scrollbar { width: 4px; }
+.menu-scroll::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+
+/* Gallery masonry hover */
+.gallery-item img {
+  transition: transform 0.5s ease, filter 0.3s ease;
+}
+.gallery-item:hover img {
+  transform: scale(1.06);
+  filter: brightness(0.8);
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
